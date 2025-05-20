@@ -27,10 +27,18 @@ async function run() {
         // Connect the client to the server	(optional starting in v4.7)
         await client.connect();
 
+        const groupsCollection = client.db('groupDB').collection('groups');
+
         //--------------------------
         //----api create start------
         //--------------------------
 
+        app.post('/groups', async (req, res) => {
+            const newGroup = req.body;
+            const result = await groupsCollection.insertOne(newGroup);
+            res.send(result);
+
+        })
 
 
         //--------------------------
