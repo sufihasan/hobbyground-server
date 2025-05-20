@@ -33,6 +33,11 @@ async function run() {
         //----api create start------
         //--------------------------
 
+        app.get('/groups', async (req, res) => {
+            const result = await groupsCollection.find().toArray();
+            res.send(result);
+        })
+
         app.post('/groups', async (req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
