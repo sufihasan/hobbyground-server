@@ -38,6 +38,11 @@ async function run() {
             res.send(result);
         })
 
+        app.get('/groups/latest', async (req, res) => {
+            const result = await groupsCollection.find().sort({ startDate: -1 }).limit(6).toArray();
+            res.send(result);
+        })
+
         app.post('/groups', async (req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
