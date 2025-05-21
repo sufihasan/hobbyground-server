@@ -53,7 +53,7 @@ async function run() {
             res.send(result);
         })
 
-        // insert group to db
+        //make api for  insert group to db
         app.post('/groups', async (req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
@@ -61,7 +61,7 @@ async function run() {
 
         })
 
-        //update my group form db by id
+        // make api for update my group form db by id
         app.put('/groups/:id', async (req, res) => {
             const id = req.params.id;
             const filter = { _id: new ObjectId(id) };
@@ -79,7 +79,7 @@ async function run() {
         })
 
 
-        // delete one group from db by id
+        //make api for delete one group from db by id
         app.delete('/groups/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
