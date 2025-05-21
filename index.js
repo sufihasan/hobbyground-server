@@ -39,8 +39,16 @@ async function run() {
             res.send(result);
         })
 
+        // get one group by id from db
+        app.get('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await groupsCollection.findOne(query);
+            res.send(result);
+        })
+
         //get lest 6 group from db
-        app.get('/groups/latest', async (req, res) => {
+        app.get('/groupsH/latest', async (req, res) => {
             const result = await groupsCollection.find().sort({ startDate: -1 }).limit(6).toArray();
             res.send(result);
         })
@@ -52,6 +60,24 @@ async function run() {
             res.send(result);
 
         })
+
+        //update my group form db by id
+        app.put('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const filter = { _id: new ObjectId(id) };
+            const options = { upsert: true };
+
+            const updatedGroup = req.body;
+            const updateDoc = {
+                $set: updatedGroup
+            }
+
+            const result = await groupsCollection.updateOne(filter, updateDoc, options);
+            res.send(result);
+
+
+        })
+
 
         // delete one group from db by id
         app.delete('/groups/:id', async (req, res) => {
