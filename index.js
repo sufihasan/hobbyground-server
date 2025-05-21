@@ -33,7 +33,7 @@ async function run() {
         //----api create start------
         //--------------------------
 
-        // get all group from db
+        // get all group api from db  
         app.get('/groups', async (req, res) => {
             const result = await groupsCollection.find().toArray();
             res.send(result);
