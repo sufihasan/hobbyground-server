@@ -1,6 +1,6 @@
 require('dotenv').config();
 const express = require('express');
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
@@ -33,19 +33,32 @@ async function run() {
         //----api create start------
         //--------------------------
 
+        // get all group from db
         app.get('/groups', async (req, res) => {
             const result = await groupsCollection.find().toArray();
             res.send(result);
         })
 
+        //get lest 6 group from db
         app.get('/groups/latest', async (req, res) => {
             const result = await groupsCollection.find().sort({ startDate: -1 }).limit(6).toArray();
             res.send(result);
         })
 
+        // insert group to db
         app.post('/groups', async (req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
+            res.send(result);
+
+        })
+
+        // delete one group from db by id
+        app.delete('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) };
+
+            const result = await groupsCollection.deleteOne(query);
             res.send(result);
 
         })
