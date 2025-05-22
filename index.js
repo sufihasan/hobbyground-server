@@ -49,7 +49,8 @@ async function run() {
 
         //get lest 6 group from db
         app.get('/groupsH/latest', async (req, res) => {
-            const result = await groupsCollection.find().sort({ startDate: -1 }).limit(6).toArray();
+            const today = new Date().toISOString().split('T')[0];
+            const result = await groupsCollection.find({ startDate: { $gte: today } }).sort({ startDate: 1 }).limit(6).toArray();
             res.send(result);
         })
 
